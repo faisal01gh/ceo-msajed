@@ -4,7 +4,7 @@
 
 ## التنفيذ المحدود — 2026-11-29: نص الواتساب وإتاحة حساب تجربة
 
-**LEGACY_TASK_WHATSAPP_MINIMAL = AUTHORIZED_MINIMAL_SCOPE; IMPLEMENTATION_IN_PROGRESS**
+**LEGACY_TASK_WHATSAPP_MINIMAL = IMPLEMENTED_MINIMAL_SCOPE; REVIEW_VERIFIED; AWAITING_DEPLOYMENT_APPROVAL**
 
 طلب فيصل: «طيب نقدر نعدل الرسالة حقت زر الواتس اب ونفتح الازرار لحساب تجربة ؟ بدون اي اضافات او تعديلات ؟». يسمح هذا الطلب بتعديل مستقل من [المصدر المنشور](https://github.com/faisal01gh/ceo-office-tasks/tree/ebe4c1b29b3f1b5a40d0e89bec81be9aed31ce7c) فقط؛ لا يستأنف تصميم [PR #21](https://github.com/faisal01gh/ceo-office-tasks/pull/21) المرفوض، الذي يبقى **Draft** ومتوقفًا.
 
@@ -33,7 +33,23 @@
 *التحديث الجديد:*
 ```
 
-**حالة التنفيذ:** قيد التنفيذ والتحقق ضمن هذا النطاق فقط. لا يثبت هذا السجل نجاح اختبار جديد أو نشرًا تشغيليًا؛ تحفظ نتائج التنفيذ اللاحقة مع رأسها الفعلي، ولا تستخدم فحوص PR #21 لإثباتها.
+**حالة التنفيذ:** اكتمل النطاق المحدود في [PR #22](https://github.com/faisal01gh/ceo-office-tasks/pull/22) على الفرع `fix/task-whatsapp-text-demo-access-20261129`، واجتاز فحوص المراجعة الخاصة برأسه. بقي PR #21 مسودة مرفوضة ومتوقفة؛ لم ينقل تصميمه إلى هذا التعديل.
+
+### دليل التحقق للتنفيذ المحدود
+
+| الدليل | النتيجة |
+|---|---|
+| رأس المصدر المختبر | `452895ec6c3a16c567aa77f6f0e54456e0238b65`؛ الشجرة `5fadc9a4df53efeb363f8ef329c6cb943c78e5d0` |
+| نطاق الملفات | ملفا تشغيل فقط: `portal/index.html` و`portal/task-mail-ui.js`، مع تحديث الاختبارين القائمين `tests/task-mail.test.cjs` و`tests/task-mail-browser.cjs` |
+| حفظ التصميم والمسارات | عكس التغييرات المحددة يعيد المصدر إلى `main` حرفيًا؛ بقي CSS و`viewTeam` و`filteredTasks` و`buildTasksText` و`tasksMail` كما هي |
+| الفحوص الأساسية | [run 46202941122 — job 141159036458](https://github.com/faisal01gh/ceo-office-tasks/actions/runs/46202941122/job/141159036458): 82/82 اختبار وحدة ناجح، وفحوص متصفح البريد والواتساب وحساب تجربة ناجحة، وكذلك فحوص التقرير وPDF |
+| بوابات المراجعة | 3/3 ناجحة: التشغيل الأساسي أعلاه، و[run 46202941056 — job 141159036438](https://github.com/faisal01gh/ceo-office-tasks/actions/runs/46202941056/job/141159036438)، ومعاينة Cloudflare ذات الفحص `141159068802` |
+| العرض والنص | روجعت صورة `task-mail/demo-existing-table-and-buttons.png` ونص `task-mail/existing-whatsapp-preview.txt` من الحزمة الحالية؛ الصورة لواجهة الأقسام الأصلية ببيانات وصفوف جدول مصطنعة |
+| حزمة الأدلة | `15286346720`؛ SHA-256: `07373abc27c5c79a1e27f3842cfa8d8024db199ccc297cc0fbf8c8e96c4a3d45`؛ تحققت بصمة تنزيل الحزمة |
+
+**حدود التحقق الحالي:** نجح اختبار المتصفح الفعلي في CI؛ تعذر تشغيل متصفح محلي لغياب الملف التنفيذي، فلا يسجل نجاح محلي للمتصفح. لم يدخل حساب موظف حقيقي. قراءات SQL والتغييرات الخلفية والرسائل المرسلة كلها صفر. لا تغير هذه الأدلة عضوية المهام أو الأدوار أو حدود النطاق الموثقة أعلاه.
+
+[معاينة التنفيذ المحدود](https://e74cc20b.ceo-office-tasks.pages.dev/portal/) متاحة للمراجعة. يبقى `main` التشغيلي `ebe4c1b29b3f1b5a40d0e89bec81be9aed31ce7c` دون تغيير؛ لم يدمج PR #22 أو ينشر على الرابط الأساسي، والنشر ينتظر اعتمادًا صريحًا وفق [README](../../README.md). الدليل الدائم: [TASK_WHATSAPP_MINIMAL_REVIEW_2026-11-29.json](evidence/TASK_WHATSAPP_MINIMAL_REVIEW_2026-11-29.json).
 
 ### سجل التصميم المرفوض — 2026-11-26
 

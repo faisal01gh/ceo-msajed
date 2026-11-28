@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "recorded_date_riyadh": "2026-11-29",
+  "feature": "Existing portal WhatsApp message and exact demo mail access without layout changes",
+  "status": "IMPLEMENTED_MINIMAL_SCOPE; REVIEW_VERIFIED; AWAITING_DEPLOYMENT_APPROVAL",
+  "authorization": {
+    "request": "طيب نقدر نعدل الرسالة حقت زر الواتس اب ونفتح الازرار لحساب تجربة ؟ بدون اي اضافات او تعديلات ؟",
+    "decision_commit": "ad234c0a3fb7e098e42d68de741c9974187586d7",
+    "specification": "docs/tasks/TASK_FOLLOWUP_2026-11-24.md",
+    "scope": [
+      "Change the existing tasks WhatsApp button message only",
+      "Allow the exact تجربة/asst identity to use the existing department-mail copy action"
+    ],
+    "rejected_pr21_resumed": false
+  },
+  "runtime": {
+    "repository": "faisal01gh/ceo-office-tasks",
+    "base_main": "ebe4c1b29b3f1b5a40d0e89bec81be9aed31ce7c",
+    "reviewed_head": "452895ec6c3a16c567aa77f6f0e54456e0238b65",
+    "reviewed_tree": "5fadc9a4df53efeb363f8ef329c6cb943c78e5d0",
+    "branch": "fix/task-whatsapp-text-demo-access-20261129",
+    "pull_request": 22,
+    "pull_request_url": "https://github.com/faisal01gh/ceo-office-tasks/pull/22",
+    "merged": false,
+    "files": [
+      {
+        "path": "portal/index.html",
+        "git_blob_sha": "04444242703a449e4c37c88629d53dcef9d8b8bc",
+        "kind": "runtime"
+      },
+      {
+        "path": "portal/task-mail-ui.js",
+        "git_blob_sha": "c2a59f2b6af1a99c852395647dad534ebfd1431c",
+        "kind": "runtime"
+      },
+      {
+        "path": "tests/task-mail.test.cjs",
+        "git_blob_sha": "c96472adc3007729c2d6ccc391c9cf5260f67112",
+        "kind": "test"
+      },
+      {
+        "path": "tests/task-mail-browser.cjs",
+        "git_blob_sha": "c0cdc91e02ace7387edf02f5dea7697a3e12bf35",
+        "kind": "test"
+      }
+    ]
+  },
+  "scope_proof": {
+    "source_main": "ebe4c1b29b3f1b5a40d0e89bec81be9aed31ce7c",
+    "portal_index_exact_after_reversing_only_requested_changes": true,
+    "portal_adapter_exact_after_reversing_demo_allowlist": true,
+    "runtime_files_changed": 2,
+    "css_changes": 0,
+    "new_buttons": 0,
+    "new_dialogs": 0,
+    "view_team_changes": 0,
+    "task_filters_and_sort_changes": 0,
+    "task_selection_changes": 0,
+    "email_message_changes": 0,
+    "backend_changes": 0,
+    "sql_calls": 0
+  },
+  "behavior": {
+    "existing_whatsapp_button_available_to_demo_before_this_change": true,
+    "new_formatter": "buildTasksWhatsAppText",
+    "existing_filteredTasks_membership_and_order_preserved": true,
+    "existing_general_copy_and_email_text_preserved": true,
+    "existing_whatsapp_open_action_preserved": true,
+    "demo_mail_gate": {
+      "display_name": "تجربة",
+      "role": "asst",
+      "same_named_other_roles_rejected": true,
+      "similarly_named_accounts_rejected": true
+    },
+    "existing_authenticated_scope_and_fresh_mail_snapshot_checks_preserved": true,
+    "email_and_pdf_templates_changed": false
+  },
+  "verification": {
+    "local_unit_tests_passed": 12,
+    "ci_unit_tests": 82,
+    "ci_unit_tests_passed": 82,
+    "ci_unit_tests_failed": 0,
+    "run_id": 46202941122,
+    "job_id": 141159036458,
+    "run_url": "https://github.com/faisal01gh/ceo-office-tasks/actions/runs/46202941122",
+    "job_url": "https://github.com/faisal01gh/ceo-office-tasks/actions/runs/46202941122/job/141159036458",
+    "checks": [
+      {
+        "id": 141159068802,
+        "name": "Cloudflare Pages",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://dash.cloudflare.com/?to=/905c7218c2bfee250014689eff0c28b1/pages/view/ceo-office-tasks/e74cc20b-6130-45ca-8d5e-3870ac27a0aa"
+      },
+      {
+        "id": 141159036458,
+        "name": "verify",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/faisal01gh/ceo-office-tasks/actions/runs/46202941122/job/141159036458"
+      },
+      {
+        "id": 141159036438,
+        "name": "verify",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/faisal01gh/ceo-office-tasks/actions/runs/46202941056/job/141159036438"
+      }
+    ],
+    "checks_passed": 3,
+    "browser": {
+      "status": "PASS",
+      "office_authenticated_ready_gate": true,
+      "portal_fresh_scoped_snapshot": true,
+      "unchanged_portal_data_and_draft": true,
+      "exact_department_selection": true,
+      "oldest_first": true,
+      "recorded_latest_action": true,
+      "blank_update_column": true,
+      "rich_clipboard_and_native_paste": true,
+      "stale_session_and_scope_copy_blocked": true,
+      "per_department_buttons_for_both_named_accounts": true,
+      "selected_department_preloaded": true,
+      "no_cross_department_fallback": true,
+      "demo_account_mail_access": true,
+      "demo_existing_table_and_department_filter_preserved": true,
+      "existing_whatsapp_message_exact": true,
+      "existing_whatsapp_filter_membership_and_order_preserved": true,
+      "existing_whatsapp_open_intercepted": true,
+      "general_task_email_text_unchanged": true,
+      "external_requests": 0,
+      "messages_sent": 0,
+      "browser_errors": 0
+    },
+    "report_and_pdf_regression": "PASS",
+    "local_browser": "Blocked before tests because /usr/lib/chromium/chromium was absent; CI browser tests completed successfully",
+    "artifact": {
+      "id": 15286346720,
+      "sha256": "07373abc27c5c79a1e27f3842cfa8d8024db199ccc297cc0fbf8c8e96c4a3d45",
+      "download_hash_verified": true
+    },
+    "visual_review": {
+      "performed": true,
+      "image": "task-mail/demo-existing-table-and-buttons.png",
+      "copied_text": "task-mail/existing-whatsapp-preview.txt",
+      "scope": "Native section shells, toolbars and styles rendered with synthetic simplified table rows; exact source comparison separately verifies unchanged page layout and filters"
+    }
+  },
+  "publication": {
+    "branch_preview_url": "https://e74cc20b.ceo-office-tasks.pages.dev/portal/",
+    "cloudflare_branch_preview": "SUCCESS",
+    "production_main": "ebe4c1b29b3f1b5a40d0e89bec81be9aed31ce7c",
+    "production_deployment": false,
+    "production_assets_verified": false,
+    "approval_pending": true,
+    "approval_rule": "https://github.com/faisal01gh/ceo-msajed/blob/main/README.md"
+  },
+  "limits": {
+    "synthetic_browser_data": true,
+    "real_employee_login": false,
+    "sql_calls": 0,
+    "real_business_records_modified": 0,
+    "backend_changes": false,
+    "role_or_scope_changes": false,
+    "new_system_runtime_changes": false,
+    "email_sent": 0,
+    "whatsapp_sent": 0,
+    "external_requests_in_browser_tests": 0
+  },
+  "message_template": "السلام عليكم ورحمة الله وبركاته\nأسعد الله أوقاتك بكل خير.\n\nإشارةً لتوجيه مساعد الرئيس للشؤون الإدارية والمالية، نأمل تزويدنا بتحديث المهام التالية بنهاية عمل اليوم بشكل عاجل.\n\n*١. {task_title}*\n*التحديث الجديد:*\n"
+}
